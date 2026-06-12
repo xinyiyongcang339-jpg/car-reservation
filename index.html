@@ -6,555 +6,118 @@
 <title>クルマ予約カレンダー</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap');
-
   :root {
-    --bg: #F7F8FA;
-    --surface: #FFFFFF;
-    --border: #E4E6EB;
-    --text-primary: #1A1D23;
-    --text-secondary: #6B7280;
-    --text-muted: #9CA3AF;
-    --accent: #2563EB;
-    --accent-light: #EFF6FF;
-    --danger: #EF4444;
-    --success: #10B981;
-    --radius: 12px;
-    --radius-sm: 8px;
+    --bg: #F7F8FA; --surface: #FFFFFF; --border: #E4E6EB;
+    --text-primary: #1A1D23; --text-secondary: #6B7280; --text-muted: #9CA3AF;
+    --accent: #2563EB; --accent-light: #EFF6FF; --danger: #EF4444;
+    --radius: 12px; --radius-sm: 8px;
     --shadow: 0 1px 4px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
-
-    /* ユーザーカラー */
-    --u0: #2563EB; --u0-bg: #EFF6FF;
-    --u1: #DC2626; --u1-bg: #FEF2F2;
-    --u2: #059669; --u2-bg: #ECFDF5;
-    --u3: #D97706; --u3-bg: #FFFBEB;
-    --u4: #7C3AED; --u4-bg: #F5F3FF;
-    --u5: #DB2777; --u5-bg: #FDF2F8;
-    --u6: #0891B2; --u6-bg: #ECFEFF;
-    --u7: #65A30D; --u7-bg: #F7FEE7;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'Noto Sans JP', 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--text-primary);
-    min-height: 100vh;
-    font-size: 14px;
-  }
-
-  /* ===== ヘッダー ===== */
-  header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 0 16px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: var(--shadow-sm);
-  }
-  .header-inner {
-    max-width: 720px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 56px;
-  }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 16px;
-  }
-  .logo-icon {
-    width: 32px; height: 32px;
-    background: var(--accent);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 17px;
-  }
-  .btn-primary {
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex; align-items: center; gap: 5px;
-    transition: background .15s;
-    font-family: inherit;
-  }
+  body { font-family: 'Noto Sans JP','Inter',sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; font-size: 14px; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 16px; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm); }
+  .header-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
+  .logo-icon { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  .btn-primary { background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: background .15s; font-family: inherit; }
   .btn-primary:hover { background: #1D4ED8; }
-
-  /* ===== メインレイアウト ===== */
-  main {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 20px 16px 80px;
-  }
-
-  /* ===== ユーザー名設定バー ===== */
-  .user-bar {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 16px;
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    box-shadow: var(--shadow-sm);
-  }
-  .user-bar label {
-    font-size: 13px;
-    color: var(--text-secondary);
-    white-space: nowrap;
-    font-weight: 500;
-  }
-  .user-bar input {
-    flex: 1;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 7px 10px;
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-    transition: border .15s;
-    min-width: 0;
-  }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 80px; }
+  .user-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-sm); }
+  .user-bar label { font-size: 13px; color: var(--text-secondary); white-space: nowrap; font-weight: 500; }
+  .user-bar input { flex: 1; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 10px; font-size: 14px; font-family: inherit; outline: none; transition: border .15s; min-width: 0; }
   .user-bar input:focus { border-color: var(--accent); }
-  .color-dot {
-    width: 14px; height: 14px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  /* ===== 週ナビゲーター ===== */
-  .week-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-  }
-  .week-label {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-  .nav-btn {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    width: 34px; height: 34px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background .15s, border-color .15s;
-    color: var(--text-primary);
-  }
+  .color-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .week-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .week-label { font-size: 15px; font-weight: 700; }
+  .nav-btn { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; transition: background .15s; }
   .nav-btn:hover { background: var(--accent-light); border-color: var(--accent); }
-  .today-btn {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--accent);
-    font-family: inherit;
-    transition: background .15s;
-  }
-  .today-btn:hover { background: var(--accent-light); }
-
-  /* ===== カレンダーグリッド ===== */
-  .calendar-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-
-  /* 日付ヘッダー行 */
-  .cal-header {
-    display: grid;
-    grid-template-columns: 44px repeat(7, 1fr);
-    border-bottom: 2px solid var(--border);
-  }
-  .cal-header-cell {
-    padding: 10px 4px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    border-right: 1px solid var(--border);
-  }
+  .today-btn { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--accent); font-family: inherit; }
+  .calendar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+  .cal-header { display: grid; grid-template-columns: 44px repeat(7, 1fr); border-bottom: 2px solid var(--border); }
+  .cal-header-cell { padding: 10px 4px; text-align: center; font-size: 12px; font-weight: 600; color: var(--text-secondary); border-right: 1px solid var(--border); }
   .cal-header-cell:last-child { border-right: none; }
-  .cal-header-cell .day-num {
-    display: block;
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--text-primary);
-    line-height: 1.2;
-    margin-top: 2px;
-  }
-  .cal-header-cell.today .day-num {
-    background: var(--accent);
-    color: #fff;
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin: 2px auto 0;
-    font-size: 14px;
-  }
+  .cal-header-cell .day-num { display: block; font-size: 17px; font-weight: 700; color: var(--text-primary); line-height: 1.2; margin-top: 2px; }
+  .cal-header-cell.today .day-num { background: var(--accent); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 2px auto 0; font-size: 14px; }
   .cal-header-cell.sun { color: var(--danger); }
   .cal-header-cell.sun .day-num { color: var(--danger); }
   .cal-header-cell.sat { color: var(--accent); }
   .cal-header-cell.sat .day-num { color: var(--accent); }
-  .cal-header-cell.today.sun .day-num,
-  .cal-header-cell.today.sat .day-num { color: #fff; }
-
-  /* タイムグリッド */
-  .cal-body {
-    position: relative;
-    overflow-y: auto;
-    max-height: calc(100vh - 280px);
-  }
-  .cal-grid {
-    display: grid;
-    grid-template-columns: 44px repeat(7, 1fr);
-    position: relative;
-  }
-
-  /* 時間ラベル列 */
-  .time-col {
-    grid-column: 1;
-    display: contents;
-  }
-  .time-row {
-    display: contents;
-  }
-  .time-label {
-    padding: 0 6px;
-    text-align: right;
-    font-size: 11px;
-    color: var(--text-muted);
-    height: 48px;
-    line-height: 0;
-    padding-top: 0;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-end;
-    transform: translateY(-6px);
-  }
-  .day-col {
-    border-left: 1px solid var(--border);
-    position: relative;
-  }
-  .hour-line {
-    height: 48px;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-  }
-  .hour-line.half::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    border-bottom: 1px dashed #E9ECEF;
-    transform: translateY(24px);
-  }
-
-  /* 今日の縦線 */
+  .cal-header-cell.today.sun .day-num, .cal-header-cell.today.sat .day-num { color: #fff; }
+  .cal-body { position: relative; overflow-y: auto; max-height: calc(100vh - 280px); }
+  .cal-grid { display: grid; grid-template-columns: 44px repeat(7, 1fr); position: relative; }
+  .time-label { padding: 0 6px; text-align: right; font-size: 11px; color: var(--text-muted); height: 48px; display: flex; align-items: flex-start; justify-content: flex-end; transform: translateY(-6px); }
+  .day-col { border-left: 1px solid var(--border); position: relative; }
+  .hour-line { height: 48px; border-bottom: 1px solid var(--border); position: relative; }
   .today-col { background: rgba(37,99,235,0.025); }
-
-  /* 現在時刻ライン */
-  .now-line {
-    position: absolute;
-    left: 0; right: 0;
-    height: 2px;
-    background: var(--danger);
-    z-index: 10;
-    pointer-events: none;
-  }
-  .now-dot {
-    position: absolute;
-    left: -4px; top: -4px;
-    width: 10px; height: 10px;
-    background: var(--danger);
-    border-radius: 50%;
-  }
-
-  /* 予約ブロック */
-  .reservation-block {
-    position: absolute;
-    left: 2px; right: 2px;
-    border-radius: 6px;
-    padding: 3px 6px;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.3;
-    overflow: hidden;
-    cursor: pointer;
-    transition: opacity .15s, transform .15s;
-    z-index: 5;
-    border-left: 3px solid;
-  }
+  .now-line { position: absolute; left: 0; right: 0; height: 2px; background: var(--danger); z-index: 10; pointer-events: none; }
+  .now-dot { position: absolute; left: -4px; top: -4px; width: 10px; height: 10px; background: var(--danger); border-radius: 50%; }
+  .reservation-block { position: absolute; left: 2px; right: 2px; border-radius: 6px; padding: 3px 6px; font-size: 11px; font-weight: 600; line-height: 1.3; overflow: hidden; cursor: pointer; transition: opacity .15s, transform .15s; z-index: 5; border-left: 3px solid; }
   .reservation-block:hover { opacity: .85; transform: scale(1.02); z-index: 6; }
-  .reservation-block .rb-name { font-weight: 700; }
-  .reservation-block .rb-time { font-size: 10px; opacity: .8; }
-  .reservation-block .rb-memo { font-size: 10px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .my-block .rb-delete {
-    position: absolute;
-    top: 2px; right: 3px;
-    background: rgba(255,255,255,0.5);
-    border: none;
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    font-size: 11px;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    line-height: 1;
-    padding: 0;
-  }
-
-  /* ===== 凡例 ===== */
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-    padding: 12px 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-  }
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-secondary);
-  }
-  .legend-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  /* ===== モーダル ===== */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.45);
-    z-index: 200;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 0;
-  }
+  .rb-name { font-weight: 700; }
+  .rb-time { font-size: 10px; opacity: .8; }
+  .rb-memo { font-size: 10px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; align-items: flex-end; justify-content: center; }
   .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--surface);
-    border-radius: 20px 20px 0 0;
-    padding: 24px 20px 32px;
-    width: 100%;
-    max-width: 480px;
-    animation: slideUp .25s ease;
-  }
-  @keyframes slideUp {
-    from { transform: translateY(40px); opacity: 0; }
-    to   { transform: translateY(0);    opacity: 1; }
-  }
-  .modal h2 {
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 18px;
-    display: flex; align-items: center; gap: 8px;
-  }
+  .modal { background: var(--surface); border-radius: 20px 20px 0 0; padding: 24px 20px 32px; width: 100%; max-width: 480px; animation: slideUp .25s ease; }
+  @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal h2 { font-size: 17px; font-weight: 700; margin-bottom: 18px; }
   .form-group { margin-bottom: 14px; }
-  .form-group label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    margin-bottom: 5px;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-  }
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    width: 100%;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-    transition: border .15s;
-    background: #fff;
-    color: var(--text-primary);
-  }
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus { border-color: var(--accent); }
-  .time-row-inputs {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 8px;
-  }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .04em; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 14px; font-family: inherit; outline: none; transition: border .15s; background: #fff; color: var(--text-primary); }
+  .form-group input:focus { border-color: var(--accent); }
+  .time-row-inputs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
   .time-sep { color: var(--text-muted); font-size: 18px; text-align: center; }
-  .modal-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-  }
-  .btn-cancel {
-    flex: 1;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 11px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    color: var(--text-secondary);
-  }
-  .btn-submit {
-    flex: 2;
-    background: var(--accent);
-    border: none;
-    border-radius: var(--radius-sm);
-    padding: 11px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    color: #fff;
-    font-family: inherit;
-  }
-
-  /* ===== 詳細ポップアップ ===== */
-  .detail-popup {
-    display: none;
-    position: fixed;
-    z-index: 300;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.16);
-    padding: 14px 16px;
-    min-width: 200px;
-    max-width: 260px;
-    font-size: 13px;
-    animation: fadeIn .15s ease;
-  }
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .btn-cancel { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 11px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; color: var(--text-secondary); }
+  .btn-submit { flex: 2; background: var(--accent); border: none; border-radius: var(--radius-sm); padding: 11px; font-size: 14px; font-weight: 700; cursor: pointer; color: #fff; font-family: inherit; }
+  .detail-popup { display: none; position: fixed; z-index: 300; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(0,0,0,0.16); padding: 14px 16px; min-width: 200px; max-width: 260px; font-size: 13px; animation: fadeIn .15s ease; }
   @keyframes fadeIn { from { opacity:0; transform: scale(.95); } to { opacity:1; transform: scale(1); } }
   .detail-popup.open { display: block; }
-  .dp-header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 8px;
-  }
+  .dp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .dp-name { font-weight: 700; font-size: 15px; }
-  .dp-close {
-    background: none; border: none; cursor: pointer;
-    font-size: 18px; color: var(--text-muted); line-height: 1;
-  }
+  .dp-close { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--text-muted); line-height: 1; }
   .dp-row { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); margin-bottom: 4px; }
-  .dp-delete {
-    display: block; width: 100%; margin-top: 12px;
-    background: #FEF2F2; border: 1px solid #FECACA;
-    color: var(--danger); border-radius: var(--radius-sm);
-    padding: 8px; font-size: 13px; font-weight: 600;
-    cursor: pointer; font-family: inherit;
-  }
-
-  /* ===== 空状態 ===== */
-  .empty-day {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    color: var(--text-muted);
-    font-size: 11px;
-    pointer-events: none;
-  }
-
-  /* ===== ツールチップ ===== */
-  .fab {
-    display: none;
-  }
-
-  /* ===== スクロール ===== */
+  .dp-delete { display: block; width: 100%; margin-top: 12px; background: #FEF2F2; border: 1px solid #FECACA; color: var(--danger); border-radius: var(--radius-sm); padding: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
   .cal-body::-webkit-scrollbar { width: 5px; }
-  .cal-body::-webkit-scrollbar-track { background: transparent; }
   .cal-body::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 10px; }
-
-  @media (max-width: 500px) {
-    .time-label { font-size: 9px; padding-right: 3px; }
-    .reservation-block { font-size: 10px; padding: 2px 4px; }
-    .cal-header-cell { padding: 8px 2px; font-size: 10px; }
-    .cal-header-cell .day-num { font-size: 14px; }
-    main { padding: 12px 10px 80px; }
-  }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+  .shake { animation: shake .4s ease; border-color: var(--danger) !important; }
+  @media (max-width: 500px) { .time-label { font-size: 9px; } .reservation-block { font-size: 10px; padding: 2px 4px; } main { padding: 12px 10px 80px; } }
 </style>
 </head>
 <body>
-
 <header>
   <div class="header-inner">
-    <div class="logo">
-      <div class="logo-icon">🚗</div>
-      <span>クルマ予約</span>
-    </div>
+    <div class="logo"><div class="logo-icon">🚗</div><span>クルマ予約</span></div>
     <button class="btn-primary" onclick="openModal()">＋ 予約する</button>
   </div>
 </header>
-
 <main>
-  <!-- ユーザー名設定 -->
   <div class="user-bar">
     <span id="myColorDot" class="color-dot"></span>
     <label for="myNameInput">あなたの名前：</label>
     <input type="text" id="myNameInput" placeholder="例：田中" maxlength="10">
   </div>
-
-  <!-- 週ナビ -->
   <div class="week-nav">
     <button class="nav-btn" onclick="changeWeek(-1)">‹</button>
     <span class="week-label" id="weekLabel"></span>
     <button class="today-btn" onclick="goToday()">今週</button>
     <button class="nav-btn" onclick="changeWeek(1)">›</button>
   </div>
-
-  <!-- カレンダー -->
   <div class="calendar-card">
     <div class="cal-header" id="calHeader"></div>
-    <div class="cal-body">
-      <div class="cal-grid" id="calGrid"></div>
-    </div>
+    <div class="cal-body"><div class="cal-grid" id="calGrid"></div></div>
   </div>
-
-  <!-- 凡例 -->
   <div class="legend" id="legend"></div>
 </main>
-
-<!-- 予約追加モーダル -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
   <div class="modal">
     <h2>🗓 新しい予約</h2>
-    <div class="form-group">
-      <label>日付</label>
-      <input type="date" id="formDate">
-    </div>
+    <div class="form-group"><label>日付</label><input type="date" id="formDate"></div>
     <div class="form-group">
       <label>利用時間</label>
       <div class="time-row-inputs">
@@ -563,393 +126,157 @@
         <input type="time" id="formEnd" value="12:00">
       </div>
     </div>
-    <div class="form-group">
-      <label>メモ（任意）</label>
-      <input type="text" id="formMemo" placeholder="例：買い物、病院 など" maxlength="30">
-    </div>
+    <div class="form-group"><label>メモ（任意）</label><input type="text" id="formMemo" placeholder="例：買い物、病院 など" maxlength="30"></div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
       <button class="btn-submit" onclick="addReservation()">予約を追加</button>
     </div>
   </div>
 </div>
-
-<!-- 詳細ポップアップ -->
 <div class="detail-popup" id="detailPopup">
-  <div class="dp-header">
-    <span class="dp-name" id="dpName"></span>
-    <button class="dp-close" onclick="closeDetail()">×</button>
-  </div>
+  <div class="dp-header"><span class="dp-name" id="dpName"></span><button class="dp-close" onclick="closeDetail()">×</button></div>
   <div class="dp-row">🕐 <span id="dpTime"></span></div>
   <div class="dp-row">📅 <span id="dpDate"></span></div>
   <div class="dp-row" id="dpMemoRow">📝 <span id="dpMemo"></span></div>
   <button class="dp-delete" id="dpDeleteBtn" onclick="deleteFromDetail()">この予約を削除</button>
 </div>
-
-<script>
-// ===== データ =====
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+const firebaseConfig = { databaseURL: "https://car-reservation-3a2bb-default-rtdb.firebaseio.com" };
+const app = initializeApp(firebaseConfig);
+const db  = getDatabase(app);
+const resRef = ref(db, 'reservations');
 const COLORS = [
   {main:'#2563EB',bg:'#EFF6FF'},{main:'#DC2626',bg:'#FEF2F2'},
   {main:'#059669',bg:'#ECFDF5'},{main:'#D97706',bg:'#FFFBEB'},
   {main:'#7C3AED',bg:'#F5F3FF'},{main:'#DB2777',bg:'#FDF2F8'},
   {main:'#0891B2',bg:'#ECFEFF'},{main:'#65A30D',bg:'#F7FEE7'}
 ];
-
-const HOURS_START = 6;
-const HOURS_END   = 23;
-const HOUR_PX     = 48;
-
-// ローカルストレージから読み込み
-let reservations = JSON.parse(localStorage.getItem('car_reservations') || '[]');
-let myName       = localStorage.getItem('car_myname') || '';
-let weekOffset   = 0;
-let selectedDetail = null;
-
-// 自分の色を決める（名前ベースのハッシュ）
-function getColorForName(name) {
-  if (!name) return COLORS[0];
-  let h = 0;
-  for (let c of name) h = (h * 31 + c.charCodeAt(0)) % COLORS.length;
-  return COLORS[h];
-}
-
-// 週の月曜日を取得
-function getWeekStart(offset=0) {
-  const now = new Date();
-  const day = now.getDay();
-  const diff = (day === 0 ? -6 : 1 - day);
-  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff + offset*7);
-  return monday;
-}
-
-function formatDate(d) {
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
-function dateLabel(d) {
+const HOURS_START=6, HOURS_END=23, HOUR_PX=48;
+let reservations=[], myName=localStorage.getItem('car_myname')||'', weekOffset=0, selectedDetail=null;
+onValue(resRef,(snapshot)=>{ reservations=[]; snapshot.forEach(c=>{ reservations.push({_key:c.key,...c.val()}); }); render(); });
+function getColorForName(n){ if(!n)return COLORS[0]; let h=0; for(let c of n)h=(h*31+c.charCodeAt(0))%COLORS.length; return COLORS[h]; }
+function getWeekStart(o=0){ const now=new Date(),day=now.getDay(),diff=(day===0?-6:1-day); return new Date(now.getFullYear(),now.getMonth(),now.getDate()+diff+o*7); }
+function formatDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function timeToMins(t){ const[h,m]=t.split(':').map(Number); return h*60+m; }
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function render(){ renderHeader(); renderGrid(); renderLegend(); }
+function renderHeader(){
+  const ws=getWeekStart(weekOffset),we=new Date(ws); we.setDate(ws.getDate()+6);
+  const fmtM=d=>(d.getMonth()+1)+'月'+d.getDate()+'日';
+  document.getElementById('weekLabel').textContent=fmtM(ws)+' 〜 '+fmtM(we);
   const days=['日','月','火','水','木','金','土'];
-  return {
-    dayOfWeek: days[d.getDay()],
-    date: d.getDate(),
-    isSun: d.getDay()===0,
-    isSat: d.getDay()===6,
-    isToday: formatDate(d)===formatDate(new Date())
-  };
-}
-
-// ===== レンダリング =====
-function render() {
-  renderHeader();
-  renderGrid();
-  renderLegend();
-}
-
-function renderHeader() {
-  const ws = getWeekStart(weekOffset);
-  const we = new Date(ws); we.setDate(ws.getDate()+6);
-  const fmtM = d => (d.getMonth()+1)+'月'+d.getDate()+'日';
-  document.getElementById('weekLabel').textContent = fmtM(ws)+' 〜 '+fmtM(we);
-
-  const header = document.getElementById('calHeader');
-  header.innerHTML = '<div class="cal-header-cell" style="border-right:1px solid var(--border)"></div>';
+  const header=document.getElementById('calHeader');
+  header.innerHTML='<div class="cal-header-cell" style="border-right:1px solid var(--border)"></div>';
   for(let i=0;i<7;i++){
-    const d = new Date(ws); d.setDate(ws.getDate()+i);
-    const {dayOfWeek,date,isSun,isSat,isToday} = dateLabel(d);
-    const cls = ['cal-header-cell', isSun?'sun':'', isSat?'sat':'', isToday?'today':''].filter(Boolean).join(' ');
-    header.innerHTML += `<div class="${cls}">
-      ${dayOfWeek}
-      <span class="day-num">${date}</span>
-    </div>`;
+    const d=new Date(ws); d.setDate(ws.getDate()+i);
+    const isSun=d.getDay()===0,isSat=d.getDay()===6,isToday=formatDate(d)===formatDate(new Date());
+    const cls=['cal-header-cell',isSun?'sun':'',isSat?'sat':'',isToday?'today':''].filter(Boolean).join(' ');
+    header.innerHTML+=`<div class="${cls}">${days[d.getDay()]}<span class="day-num">${d.getDate()}</span></div>`;
   }
 }
-
-function renderGrid() {
-  const ws = getWeekStart(weekOffset);
-  const grid = document.getElementById('calGrid');
-  grid.innerHTML = '';
-
-  const totalHours = HOURS_END - HOURS_START;
-  const totalPx = totalHours * HOUR_PX;
-
-  // 時間ラベル列
-  const timeCol = document.createElement('div');
-  timeCol.style.cssText = 'grid-column:1; grid-row:1; display:flex; flex-direction:column;';
+function renderGrid(){
+  const ws=getWeekStart(weekOffset),grid=document.getElementById('calGrid');
+  grid.innerHTML='';
+  const totalHours=HOURS_END-HOURS_START,totalPx=totalHours*HOUR_PX;
+  const timeCol=document.createElement('div');
+  timeCol.style.cssText='grid-column:1;grid-row:1;display:flex;flex-direction:column;';
   for(let h=HOURS_START;h<HOURS_END;h++){
-    const el = document.createElement('div');
-    el.className = 'time-label';
-    el.textContent = h+':00';
-    el.style.height = HOUR_PX+'px';
-    timeCol.appendChild(el);
+    const el=document.createElement('div'); el.className='time-label'; el.textContent=h+':00'; el.style.height=HOUR_PX+'px'; timeCol.appendChild(el);
   }
   grid.appendChild(timeCol);
-
-  // 7日分の列
-  const today = formatDate(new Date());
+  const today=formatDate(new Date());
   for(let i=0;i<7;i++){
-    const d = new Date(ws); d.setDate(ws.getDate()+i);
-    const dateStr = formatDate(d);
-    const isToday = dateStr===today;
-    const isSun = d.getDay()===0;
-    const isSat = d.getDay()===6;
-
-    const col = document.createElement('div');
-    col.className = 'day-col'+(isToday?' today-col':'');
-    col.style.cssText = `grid-column:${i+2}; grid-row:1; position:relative; height:${totalPx}px;`;
-
-    // 時間線
+    const d=new Date(ws); d.setDate(ws.getDate()+i);
+    const dateStr=formatDate(d),isToday=dateStr===today;
+    const col=document.createElement('div');
+    col.className='day-col'+(isToday?' today-col':'');
+    col.style.cssText=`grid-column:${i+2};grid-row:1;position:relative;height:${totalPx}px;`;
     for(let h=0;h<totalHours;h++){
-      const line = document.createElement('div');
-      line.className = 'hour-line';
-      line.style.top = (h*HOUR_PX)+'px';
-      line.style.position = 'absolute';
-      line.style.left='0';line.style.right='0';
-      col.appendChild(line);
-      // 30分線
-      const half = document.createElement('div');
-      half.style.cssText = `position:absolute;top:${h*HOUR_PX+HOUR_PX/2}px;left:0;right:0;height:1px;background:rgba(0,0,0,0.04);`;
-      col.appendChild(half);
+      const line=document.createElement('div'); line.className='hour-line'; line.style.cssText=`position:absolute;top:${h*HOUR_PX}px;left:0;right:0;`; col.appendChild(line);
+      const half=document.createElement('div'); half.style.cssText=`position:absolute;top:${h*HOUR_PX+HOUR_PX/2}px;left:0;right:0;height:1px;background:rgba(0,0,0,0.04);`; col.appendChild(half);
     }
-
-    // クリックで予約追加
-    col.addEventListener('click', (e)=>{
-      if(e.target.closest('.reservation-block')) return;
-      closeDetail();
-      const rect = col.getBoundingClientRect();
-      const scrollTop = document.querySelector('.cal-body').scrollTop;
-      const y = e.clientY - rect.top + scrollTop;
-      const hour = Math.floor(y/HOUR_PX) + HOURS_START;
-      const min  = (y%HOUR_PX) < HOUR_PX/2 ? 0 : 30;
-      document.getElementById('formDate').value = dateStr;
-      document.getElementById('formStart').value = String(hour).padStart(2,'0')+':'+String(min).padStart(2,'0');
-      const endH = min===30 ? hour+2 : hour+1;
-      document.getElementById('formEnd').value = String(Math.min(endH,23)).padStart(2,'0')+':'+(min===30?'00':'00');
+    col.addEventListener('click',(e)=>{
+      if(e.target.closest('.reservation-block'))return; closeDetail();
+      const rect=col.getBoundingClientRect(),scrollTop=document.querySelector('.cal-body').scrollTop;
+      const y=e.clientY-rect.top+scrollTop,hour=Math.floor(y/HOUR_PX)+HOURS_START,min=(y%HOUR_PX)<HOUR_PX/2?0:30;
+      document.getElementById('formDate').value=dateStr;
+      document.getElementById('formStart').value=String(hour).padStart(2,'0')+':'+String(min).padStart(2,'0');
+      document.getElementById('formEnd').value=String(Math.min(hour+(min===30?2:1),23)).padStart(2,'0')+':00';
       openModal();
     });
-
-    // この日の予約を描画
-    const dayRes = reservations.filter(r=>r.date===dateStr);
-    dayRes.forEach(r=>{
-      const block = createBlock(r);
-      col.appendChild(block);
-    });
-
-    // 今日の現在時刻ライン
+    reservations.filter(r=>r.date===dateStr).forEach(r=>col.appendChild(createBlock(r)));
     if(isToday){
-      const now = new Date();
-      const mins = (now.getHours()-HOURS_START)*60+now.getMinutes();
-      if(mins>=0 && mins<=totalHours*60){
-        const line = document.createElement('div');
-        line.className = 'now-line';
-        line.style.top = (mins/60*HOUR_PX)+'px';
-        const dot = document.createElement('div');
-        dot.className = 'now-dot';
-        line.appendChild(dot);
-        col.appendChild(line);
-      }
+      const now=new Date(),mins=(now.getHours()-HOURS_START)*60+now.getMinutes();
+      if(mins>=0&&mins<=totalHours*60){ const line=document.createElement('div'); line.className='now-line'; line.style.top=(mins/60*HOUR_PX)+'px'; const dot=document.createElement('div'); dot.className='now-dot'; line.appendChild(dot); col.appendChild(line); }
     }
-
     grid.appendChild(col);
   }
-
-  // グリッドの高さ設定
-  grid.style.height = totalPx+'px';
-
-  // 今日が表示範囲にあれば現在時刻にスクロール
-  const calBody = document.querySelector('.cal-body');
-  const ws2 = getWeekStart(weekOffset);
-  const we2 = new Date(ws2); we2.setDate(ws2.getDate()+6);
-  const todayDate = new Date();
-  if(todayDate>=ws2 && todayDate<=we2){
-    const now = new Date();
-    const scrollTo = Math.max(0,(now.getHours()-HOURS_START-1)*HOUR_PX);
-    calBody.scrollTop = scrollTo;
-  }
+  grid.style.height=totalPx+'px';
+  const calBody=document.querySelector('.cal-body'),ws2=getWeekStart(weekOffset),we2=new Date(ws2); we2.setDate(ws2.getDate()+6);
+  if(new Date()>=ws2&&new Date()<=we2){ const now=new Date(); calBody.scrollTop=Math.max(0,(now.getHours()-HOURS_START-1)*HOUR_PX); }
 }
-
-function createBlock(r) {
-  const color = getColorForName(r.name);
-  const startMins = timeToMins(r.start) - HOURS_START*60;
-  const endMins   = timeToMins(r.end)   - HOURS_START*60;
-  const top  = Math.max(0, startMins/60*HOUR_PX);
-  const height = Math.max(18,(endMins-startMins)/60*HOUR_PX);
-  const isMe = r.name === (document.getElementById('myNameInput').value.trim()||myName);
-
-  const block = document.createElement('div');
-  block.className = 'reservation-block'+(isMe?' my-block':'');
-  block.style.cssText = `
-    top:${top}px; height:${height}px;
-    background:${color.bg};
-    color:${color.main};
-    border-left-color:${color.main};
-  `;
-
-  const showTime = height>32;
-  const showMemo = height>52 && r.memo;
-  block.innerHTML = `
-    <div class="rb-name">${escHtml(r.name)}</div>
-    ${showTime?`<div class="rb-time">${r.start}〜${r.end}</div>`:''}
-    ${showMemo?`<div class="rb-memo">${escHtml(r.memo)}</div>`:''}
-  `;
-
-  block.addEventListener('click', (e)=>{
-    e.stopPropagation();
-    showDetail(r, e.currentTarget, isMe);
-  });
+function createBlock(r){
+  const color=getColorForName(r.name),startMins=timeToMins(r.start)-HOURS_START*60,endMins=timeToMins(r.end)-HOURS_START*60;
+  const top=Math.max(0,startMins/60*HOUR_PX),height=Math.max(18,(endMins-startMins)/60*HOUR_PX);
+  const isMe=r.name===(document.getElementById('myNameInput').value.trim()||myName);
+  const block=document.createElement('div'); block.className='reservation-block';
+  block.style.cssText=`top:${top}px;height:${height}px;background:${color.bg};color:${color.main};border-left-color:${color.main};`;
+  block.innerHTML=`<div class="rb-name">${escHtml(r.name)}</div>${height>32?`<div class="rb-time">${r.start}〜${r.end}</div>`:''}${height>52&&r.memo?`<div class="rb-memo">${escHtml(r.memo)}</div>`:''}`;
+  block.addEventListener('click',(e)=>{ e.stopPropagation(); showDetail(r,e.currentTarget,isMe); });
   return block;
 }
-
-function timeToMins(t){
-  const [h,m]=t.split(':').map(Number);
-  return h*60+m;
-}
-function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-function renderLegend() {
-  const names = [...new Set(reservations.map(r=>r.name))];
-  const leg = document.getElementById('legend');
+function renderLegend(){
+  const names=[...new Set(reservations.map(r=>r.name))],leg=document.getElementById('legend');
   if(!names.length){ leg.innerHTML='<span style="font-size:12px;color:var(--text-muted)">まだ予約はありません</span>'; return; }
-  leg.innerHTML = names.map(n=>{
-    const c = getColorForName(n);
-    return `<div class="legend-item"><div class="legend-dot" style="background:${c.main}"></div>${escHtml(n)}</div>`;
-  }).join('');
+  leg.innerHTML=names.map(n=>`<div class="legend-item"><div class="legend-dot" style="background:${getColorForName(n).main}"></div>${escHtml(n)}</div>`).join('');
 }
-
-// ===== 詳細ポップアップ =====
-function showDetail(r, el, isMe){
-  selectedDetail = r;
-  const popup = document.getElementById('detailPopup');
-  document.getElementById('dpName').textContent = r.name;
-  document.getElementById('dpTime').textContent = r.start+' 〜 '+r.end;
-  document.getElementById('dpDate').textContent = r.date;
-  const memoRow = document.getElementById('dpMemoRow');
-  document.getElementById('dpMemo').textContent = r.memo||'';
-  memoRow.style.display = r.memo ? 'flex' : 'none';
-  const delBtn = document.getElementById('dpDeleteBtn');
-  delBtn.style.display = isMe ? 'block' : 'none';
-
-  const color = getColorForName(r.name);
-  document.getElementById('dpName').style.color = color.main;
-
-  const rect = el.getBoundingClientRect();
+function showDetail(r,el,isMe){
+  selectedDetail=r;
+  document.getElementById('dpName').textContent=r.name; document.getElementById('dpName').style.color=getColorForName(r.name).main;
+  document.getElementById('dpTime').textContent=r.start+' 〜 '+r.end; document.getElementById('dpDate').textContent=r.date;
+  document.getElementById('dpMemo').textContent=r.memo||''; document.getElementById('dpMemoRow').style.display=r.memo?'flex':'none';
+  document.getElementById('dpDeleteBtn').style.display=isMe?'block':'none';
+  const popup=document.getElementById('detailPopup'),rect=el.getBoundingClientRect();
   popup.style.display='block';
-  const pw = popup.offsetWidth;
-  const ph = popup.offsetHeight;
-  let left = rect.right+8;
-  let top  = rect.top;
-  if(left+pw > window.innerWidth-8) left = rect.left-pw-8;
-  if(top+ph > window.innerHeight-8) top = window.innerHeight-ph-8;
-  if(top<8) top=8;
-  popup.style.left = Math.max(8,left)+'px';
-  popup.style.top  = top+'px';
-  popup.classList.add('open');
-  popup.style.display='';
-
+  const pw=popup.offsetWidth,ph=popup.offsetHeight;
+  let left=rect.right+8,top=rect.top;
+  if(left+pw>window.innerWidth-8)left=rect.left-pw-8; if(top+ph>window.innerHeight-8)top=window.innerHeight-ph-8; if(top<8)top=8;
+  popup.style.left=Math.max(8,left)+'px'; popup.style.top=top+'px'; popup.classList.add('open'); popup.style.display='';
   setTimeout(()=>document.addEventListener('click',autoCloseDetail,{once:true}),0);
 }
-function autoCloseDetail(e){
-  const popup = document.getElementById('detailPopup');
-  if(!popup.contains(e.target)) closeDetail();
-}
-function closeDetail(){
-  document.getElementById('detailPopup').classList.remove('open');
-  selectedDetail=null;
-}
-function deleteFromDetail(){
-  if(!selectedDetail) return;
-  reservations = reservations.filter(r=>r!==selectedDetail);
-  save();
-  closeDetail();
-  render();
-}
-
-// ===== モーダル =====
+function autoCloseDetail(e){ if(!document.getElementById('detailPopup').contains(e.target))closeDetail(); }
+function closeDetail(){ document.getElementById('detailPopup').classList.remove('open'); selectedDetail=null; }
+function deleteFromDetail(){ if(!selectedDetail||!selectedDetail._key)return; if(!confirm('この予約を削除しますか？'))return; remove(ref(db,'reservations/'+selectedDetail._key)); closeDetail(); }
 function openModal(){
-  if(!document.getElementById('myNameInput').value.trim()){
-    document.getElementById('myNameInput').focus();
-    document.getElementById('myNameInput').classList.add('shake');
-    setTimeout(()=>document.getElementById('myNameInput').classList.remove('shake'),500);
-    return;
-  }
-  // デフォルト日付を今日に
-  if(!document.getElementById('formDate').value)
-    document.getElementById('formDate').value = formatDate(new Date());
+  if(!document.getElementById('myNameInput').value.trim()){ document.getElementById('myNameInput').focus(); document.getElementById('myNameInput').classList.add('shake'); setTimeout(()=>document.getElementById('myNameInput').classList.remove('shake'),500); return; }
+  if(!document.getElementById('formDate').value) document.getElementById('formDate').value=formatDate(new Date());
   document.getElementById('modalOverlay').classList.add('open');
 }
-function closeModal(e){
-  if(!e || e.target===document.getElementById('modalOverlay'))
-    document.getElementById('modalOverlay').classList.remove('open');
+function closeModal(e){ if(!e||e.target===document.getElementById('modalOverlay')) document.getElementById('modalOverlay').classList.remove('open'); }
+async function addReservation(){
+  const name=document.getElementById('myNameInput').value.trim(),date=document.getElementById('formDate').value;
+  const start=document.getElementById('formStart').value,end=document.getElementById('formEnd').value;
+  const memo=document.getElementById('formMemo').value.trim();
+  if(!name){alert('名前を入力してください');return;} if(!date){alert('日付を選択してください');return;}
+  if(!start||!end){alert('時間を入力してください');return;} if(timeToMins(end)<=timeToMins(start)){alert('終了時刻は開始時刻より後にしてください');return;}
+  const overlap=reservations.find(r=>r.date===date&&timeToMins(r.start)<timeToMins(end)&&timeToMins(r.end)>timeToMins(start));
+  if(overlap){ if(!confirm(`⚠️ ${overlap.name}さんの予約（${overlap.start}〜${overlap.end}）と重複しています。\nそれでも追加しますか？`))return; }
+  await push(resRef,{name,date,start,end,memo,id:Date.now()});
+  closeModal(); document.getElementById('formMemo').value='';
 }
-function addReservation(){
-  const name  = document.getElementById('myNameInput').value.trim();
-  const date  = document.getElementById('formDate').value;
-  const start = document.getElementById('formStart').value;
-  const end   = document.getElementById('formEnd').value;
-  const memo  = document.getElementById('formMemo').value.trim();
-
-  if(!name){alert('名前を入力してください');return;}
-  if(!date){alert('日付を選択してください');return;}
-  if(!start||!end){alert('時間を入力してください');return;}
-  if(timeToMins(end)<=timeToMins(start)){alert('終了時刻は開始時刻より後にしてください');return;}
-
-  // 重複チェック
-  const overlap = reservations.find(r=>
-    r.date===date &&
-    timeToMins(r.start)<timeToMins(end) &&
-    timeToMins(r.end)>timeToMins(start)
-  );
-  if(overlap){
-    if(!confirm(`⚠️ ${overlap.name}さんの予約（${overlap.start}〜${overlap.end}）と時間が重複しています。\nそれでも追加しますか？`)) return;
-  }
-
-  reservations.push({id:Date.now(), name, date, start, end, memo});
-  save();
-  closeModal();
-  document.getElementById('formMemo').value='';
-  render();
-}
-
-function save(){
-  localStorage.setItem('car_reservations', JSON.stringify(reservations));
-}
-
 function changeWeek(d){ weekOffset+=d; render(); }
 function goToday(){ weekOffset=0; render(); }
-
-// ===== 初期化 =====
-window.addEventListener('load', ()=>{
-  const input = document.getElementById('myNameInput');
-  input.value = myName;
-  input.addEventListener('input', ()=>{
-    myName = input.value.trim();
-    localStorage.setItem('car_myname', myName);
-    updateMyColor();
-    render();
-  });
-
-  function updateMyColor(){
-    const color = getColorForName(myName||'_');
-    document.getElementById('myColorDot').style.background = color.main;
-  }
-  updateMyColor();
-
-  // 今日の日付をフォームにセット
-  document.getElementById('formDate').value = formatDate(new Date());
-
-  render();
-
-  // 1分ごとに時刻ラインを更新
-  setInterval(()=>render(), 60000);
+window.openModal=openModal; window.closeModal=closeModal; window.addReservation=addReservation;
+window.closeDetail=closeDetail; window.deleteFromDetail=deleteFromDetail; window.changeWeek=changeWeek; window.goToday=goToday;
+window.addEventListener('load',()=>{
+  const input=document.getElementById('myNameInput'); input.value=myName;
+  input.addEventListener('input',()=>{ myName=input.value.trim(); localStorage.setItem('car_myname',myName); document.getElementById('myColorDot').style.background=getColorForName(myName||'_').main; render(); });
+  document.getElementById('myColorDot').style.background=getColorForName(myName||'_').main;
+  document.getElementById('formDate').value=formatDate(new Date());
+  setInterval(()=>render(),60000);
 });
 </script>
-
-<style>
-@keyframes shake {
-  0%,100%{transform:translateX(0)}
-  20%{transform:translateX(-6px)}
-  40%{transform:translateX(6px)}
-  60%{transform:translateX(-4px)}
-  80%{transform:translateX(4px)}
-}
-.shake { animation: shake .4s ease; border-color: var(--danger) !important; }
-</style>
 </body>
 </html>
